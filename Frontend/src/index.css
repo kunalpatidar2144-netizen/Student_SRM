@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #D4AF37;
+  --color-primary-hover: #C89B2D;
+  --color-primary-light: #F2D675;
+  --color-background: #F8F8F8;
+  --color-sidebar: #0F0F0F;
+  --color-sidebar-hover: #1F1F1F;
+  --color-text: #111827;
+  --color-border-brand: #E5E5E5;
+  --radius-xl: 0.75rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text font-sans antialiased;
+  }
+
+  button,
+  [role="button"],
+  select,
+  input[type="submit"],
+  input[type="button"] {
+    cursor: pointer !important;
+    @apply transition-all duration-200 outline-none;
+  }
+
+  button:hover,
+  [role="button"]:hover {
+    @apply opacity-80 brightness-110;
+  }
+
+  button:active,
+  [role="button"]:active {
+    @apply scale-95;
+  }
+
+  * {
+    @apply transition-colors duration-200;
+  }
+}
+
+/* Print Styles - Outside of tailwind layers for absolute priority */
+@media print {
+  @page {
+    margin: 0; /* Disables browser-generated dates, URLs, and page numbers */
+  }
+
+  /* Hide EVERYTHING by default in print */
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  /* Force print colors for logos and headers */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Reset transitions and animations */
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Ensure modal content is fully visible and not clipped */
+  .fixed,
+  .relative {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Target the modal container specifically to fix clipping */
+  div[class*="max-w-4xl"],
+  div[class*="max-w-3xl"] {
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Content areas inside modals */
+  .overflow-y-auto {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  /* Hide navigation and UI elements */
+  nav,
+  aside,
+  header,
+  #sidebar,
+  #navbar,
+  .no-print,
+  button:not(.print-only) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Grid recovery for print */
+  .grid {
+    display: block !important;
+  }
+
+  .print\:grid {
+    display: grid !important;
+  }
+
+  .print\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .print\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  /* Force headers to show */
+  .hidden.print\:flex {
+    display: flex !important;
+    visibility: visible !important;
+  }
+
+  /* Ensure the main container takes full width */
+  main,
+  #main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Premium Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradientX {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradientX 15s ease infinite;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.gold-glow {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+.gold-glow-strong {
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* Custom Golden Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8f8f8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 100px;
+  border: 2px solid #f8f8f8;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c89b2d;
+}
+
+/* Custom Scrollbar for Landing Page */
+.selection\:bg-primary-gold ::selection {
+  background-color: #D4AF37;
+  color: #0F0F0F;
+}

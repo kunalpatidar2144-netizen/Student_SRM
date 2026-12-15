@@ -1,6 +1,6 @@
 import axios from 'axios';
  
-export const BASE_URL = 'https://shining-light-crm-backend-production.up.railway.app';
+export const BASE_URL = 'https://student-srm-backend.onrender.com';
 
 // export const BASE_URL = 'http://localhost:5000';
 // Set the base URL for the backend API
